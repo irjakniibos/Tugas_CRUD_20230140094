@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>CRUD KTP</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+
+        body{
+        font-family: Arial;
+        background:#f4f6f8;
+        margin:40px;
+        }
+
+        .container{
+        max-width:900px;
+        margin:auto;
+        }
+
+        .card{
+        background:white;
+        padding:20px;
+        border-radius:8px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        input,select{
+        padding:8px;
+        margin:5px;
+        border:1px solid #ccc;
+        border-radius:4px;
+        }
+
+        button{
+        padding:8px 14px;
+        border:none;
+        border-radius:4px;
+        cursor:pointer;
+        }
+
+        button[type="submit"]{
+        background:#4CAF50;
+        color:white;
+        }
+
+        .editBtn{
+        background:#2196F3;
+        color:white;
+        }
+
+        .deleteBtn{
+        background:#f44336;
+        color:white;
+        }
+
+        table{
+        border-collapse: collapse;
+        margin-top:20px;
+        width:100%;
+        background:white;
+        }
+
+        th{
+        background:#f0f0f0;
+        }
+
+        th,td{
+        border:1px solid #ddd;
+        padding:10px;
+        text-align:center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>CRUD DATA KTP</h2>
+
+    <div class="card">
+
+        <form id="ktpForm">
+
+            <input type="hidden" id="id">
+
+            <input type="text" id="nomorKtp" placeholder="Nomor KTP" required>
+
+            <input type="text" id="namaLengkap" placeholder="Nama Lengkap" required>
+
+            <input type="text" id="alamat" placeholder="Alamat" required>
+
+            <input type="date" id="tanggalLahir" required>
+
+            <select id="jenisKelamin" required>
+                <option value="">Pilih Jenis Kelamin</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select>
+
+            <button type="submit">Simpan</button>
+
+        </form>
+
+    </div>
+
+    <h3>Data KTP</h3>
+
+    <table>
+
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nomor KTP</th>
+            <th>Nama</th>
+            <th>Alamat</th>
+            <th>Tanggal Lahir</th>
+            <th>Jenis Kelamin</th>
+            <th>Aksi</th>
+        </tr>
+        </thead>
+
+        <tbody id="tableBody"></tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+    $(document).ready(function(){
+    loadData();
+    });
+
+    function loadData(){
+
+    $.ajax({
+
+    url:"/ktp",
+    method:"GET",
+
+    success:function(data){
+
+    let rows="";
+
+    data.forEach(function(item){
+
+    let tanggal = item.tanggalLahir.substring(0,10);
+
+    rows += `
+    <tr>
+    <td>${item.id}</td>
+    <td>${item.nomorKtp}</td>
+    <td>${item.namaLengkap}</td>
+    <td>${item.alamat}</td>
+    <td>${tanggal}</td>
+    <td>${item.jenisKelamin}</td>
+
+    <td>
+    <button class="editBtn" onclick="editData(${item.id})">Edit</button>
+    <button class="deleteBtn" onclick="deleteData(${item.id})">Delete</button>
+    </td>
+    </tr>
+    `;
+    });
+
+    $("#tableBody").html(rows);
+
+    }
+
+    });
+
+    }
+
+    $("#ktpForm").submit(function(e){
+
+    e.preventDefault();
+
+    let id = $("#id").val();
+
+    let data = {
+
+    nomorKtp: $("#nomorKtp").val(),
+    namaLengkap: $("#namaLengkap").val(),
+    alamat: $("#alamat").val(),
+    tanggalLahir: $("#tanggalLahir").val(),
+    jenisKelamin: $("#jenisKelamin").val()
+
+    };
+
+    if(id === ""){
+
+    $.ajax({
+
+    url:"/ktp",
+    method:"POST",
+    contentType:"application/json",
+    data:JSON.stringify(data),
+
+    success:function(){
+
+    alert("Data berhasil ditambahkan");
+
+    loadData();
+
+    $("#ktpForm")[0].reset();
+
+    }
+
+    });
+
+    }else{
+
+    $.ajax({
+
+    url:"/ktp/"+id,
+    method:"PUT",
+    contentType:"application/json",
+    data:JSON.stringify(data),
+
+    success:function(){
+
+    alert("Data berhasil diupdate");
+
+    loadData();
+
+    $("#ktpForm")[0].reset();
+
+    $("#id").val("");
+
+    }
+
+    });
+
+    }
+
+    });
+
+    function editData(id){
+
+    $.ajax({
+
+    url:"/ktp/"+id,
+    method:"GET",
+
+    success:function(data){
+
+    $("#id").val(data.id);
+    $("#nomorKtp").val(data.nomorKtp);
+    $("#namaLengkap").val(data.namaLengkap);
+    $("#alamat").val(data.alamat);
+    $("#tanggalLahir").val(data.tanggalLahir);
+    $("#jenisKelamin").val(data.jenisKelamin);
+
+    }
+
+    });
+
+    }
+
+    function deleteData(id){
+
+    if(confirm("Yakin hapus data?")){
+
+    $.ajax({
+
+    url:"/ktp/"+id,
+    method:"DELETE",
+
+    success:function(){
+
+    alert("Data berhasil dihapus");
+
+    loadData();
+
+    }
+
+    });
+
+    }
+
+    }
+
+</script>
+
+</body>
+</html>
