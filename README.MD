@@ -151,3 +151,18 @@ Response Body (failed) :
 
 Dokumentasi Tampilan Web
 ![tampilan.jpeg](dokumentasiweek4.png)
+
+Get All
+![tampilan.jpeg](deployweek4getall.png)
+
+Get By Id
+![tampilan.jpeg](deployweek4getbyid.png)
+
+Post
+![tampilan.jpeg](deployweek4post.png)
+
+Put
+![tampilan.jpeg](deployweek4put.png)
+
+Delete
+![tampilan.jpeg](deployweek4delete.png)
