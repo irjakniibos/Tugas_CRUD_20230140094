@@ -62,7 +62,7 @@ Response Body (success) :
     "nomorKtp": "1809097678780001",
     "namaLengkap": "Irza Yaumil Syahrar",
     "alamat": "Yogyakarta",
-    "tanggalLahir": "2005-23-15",
+    "tanggalLahir": "2005-03-15",
     "jenisKelamin": "Laki-laki"
   }
 }
